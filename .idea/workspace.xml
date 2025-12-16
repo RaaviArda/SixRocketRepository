@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e3f85a43-791e-463d-b1b5-0c4665a96eba" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/enums/MissionStates.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/enums/RocketStates.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/interfaces/MissionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/interfaces/RocketsRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/model/Mission.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/model/Rocket.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/repository/MissionRepositoryDatasource.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/repository/RocketsRepositoryDatasource.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/raavi/sixrocket/service/RocketRepositoryService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/org/raavi/sixrocket/service/RocketRepositoryServiceTest.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="importingSettings">
+      <MavenImportingSettings>
+        <option name="workspaceImportEnabled" value="true" />
+      </MavenImportingSettings>
+    </option>
+  </component>
+  <component name="ProjectId" id="36sfg3yg37kRrO46S4UUfezp9pW" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "last_directory_selection": "C:/Projects/SixRocketRepository/src/test/java",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="JUnit.RocketRepositoryServiceTest">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.raavi.sixrocket.Main" />
+      <module name="SixRocketRepository" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.raavi.sixrocket.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RocketRepositoryServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="SixRocketRepository" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.raavi.sixrocket.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.raavi.sixrocket.service" />
+      <option name="MAIN_CLASS_NAME" value="org.raavi.sixrocket.service.RocketRepositoryServiceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="RocketRepositoryServiceTest.testStatusUpdate_ToPending" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="SixRocketRepository" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.raavi.sixrocket.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.raavi.sixrocket.service" />
+      <option name="MAIN_CLASS_NAME" value="org.raavi.sixrocket.service.RocketRepositoryServiceTest" />
+      <option name="METHOD_NAME" value="testStatusUpdate_ToPending" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.RocketRepositoryServiceTest" />
+        <item itemvalue="Application.Main" />
+        <item itemvalue="JUnit.RocketRepositoryServiceTest.testStatusUpdate_ToPending" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e3f85a43-791e-463d-b1b5-0c4665a96eba" name="Changes" comment="" />
+      <created>1765800309586</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1765800309586</updated>
+      <workItem from="1765800310676" duration="12930000" />
+      <workItem from="1765898229495" duration="5770000" />
+    </task>
+    <task id="LOCAL-00001" summary="Rocket repository service, support for adding missions and rockets, assigning rockets and changing states of missions and rockets">
+      <created>1765901598423</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1765901598423</updated>
+    </task>
+    <task id="LOCAL-00002" summary="- Added README.md&#10;- Update tests: added testStatusSpaceOverridesRepair() - mission remains IN_PROGRESS if a rocket is IN_SPACE">
+      <created>1765902606695</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1765902606695</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Rocket repository service, support for adding missions and rockets, assigning rockets and changing states of missions and rockets" />
+    <MESSAGE value="- Added README.md&#10;- Update tests: added testStatusSpaceOverridesRepair() - mission remains IN_PROGRESS if a rocket is IN_SPACE" />
+    <option name="LAST_COMMIT_MESSAGE" value="- Added README.md&#10;- Update tests: added testStatusSpaceOverridesRepair() - mission remains IN_PROGRESS if a rocket is IN_SPACE" />
+  </component>
+</project>
