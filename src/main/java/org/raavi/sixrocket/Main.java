@@ -1,5 +1,6 @@
 package org.raavi.sixrocket;
 
+import org.raavi.sixrocket.enums.MissionStates;
 import org.raavi.sixrocket.enums.RocketStates;
 import org.raavi.sixrocket.repository.MissionRepositoryDatasource;
 import org.raavi.sixrocket.repository.RocketsRepositoryDatasource;
@@ -19,14 +20,17 @@ public class Main {
         rocketService.addMission("Luna 2");
         rocketService.addMission("Vertical Landing");
 
-        rocketService.addRocket("Dragon 1", "Dragon", "Luna 1");
-        rocketService.addRocket("Dragon 2", "Dragon", "Luna 1");
-        rocketService.addRocket("Red Dragon", "Dragon", "Transit");
-        rocketService.addRocket("Dragon XL", "Dragon", "Transit");
-        rocketService.addRocket("Falcon Heavy", "Falcon", "Transit");
+        rocketService.addRocketToMission("Dragon 1", "Dragon", "Luna 1");
+        rocketService.addRocketToMission("Dragon 2", "Dragon", "Luna 1");
+        rocketService.addRocketToMission("Red Dragon", "Dragon", "Transit");
+        rocketService.addRocketToMission("Dragon XL", "Dragon", "Transit");
+        rocketService.addRocketToMission("Falcon Heavy", "Falcon", "Transit");
 
-        rocketService.changeRocketStatus("Dragon XL", "Transit", RocketStates.IN_SPACE);
-        rocketService.changeRocketStatus("Falcon Heavy", "Transit", RocketStates.IN_SPACE);
+        rocketService.changeMissionRocketStatus("Dragon XL", "Transit", RocketStates.IN_SPACE);
+        rocketService.changeMissionRocketStatus("Falcon Heavy", "Transit", RocketStates.IN_SPACE);
+
+        rocketService.changeMissionStatus("Double Landing", MissionStates.ENDED);
+        rocketService.changeMissionStatus("Vertical Landing", MissionStates.ENDED);
 
         System.out.println(rocketService.getAllMissionsAsPlainText());
     }

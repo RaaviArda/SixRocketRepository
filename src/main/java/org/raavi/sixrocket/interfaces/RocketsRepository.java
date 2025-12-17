@@ -9,8 +9,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public interface RocketsRepository {
     ConcurrentHashMap<String, Rocket> getAllRockets();
     Rocket getRocket(@NonNull String name);
-    void addRocket(@NonNull String name, @NonNull Rocket rocket);
-    Rocket changeRocketStatus(@NonNull String name, @NonNull RocketStates newStatus);
+    Rocket addRocket(@NonNull String name, @NonNull Rocket rocket);
     void deleteRocket(@NonNull String name);
+    Rocket changeRocketStatus(@NonNull String name, @NonNull RocketStates newStatus);
     void clear();
 }

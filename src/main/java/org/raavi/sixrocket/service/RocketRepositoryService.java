@@ -24,29 +24,36 @@ public class RocketRepositoryService {
         this.unassignedRockets = rocketsRepository;
     }
 
-    public void addMission(@NonNull String name) {
+    public Mission addMission(@NonNull String name) {
         Mission newMission = Mission.builder()
                 .build();
 
-        currentMissions.addMission(name, newMission);
+        return currentMissions.addMission(name, newMission);
     }
 
-    public void addRocket(@NonNull String name, String type, String missionName) {
+    public Rocket addUnassignedRocket(@NonNull String name, String type) {
         Rocket.RocketBuilder builder = Rocket.builder();
         if (type != null) {
             builder.type(type);
         }
         Rocket newRocket = builder.build();
-        if (missionName == null) {
-            unassignedRockets.addRocket(name, newRocket);
-            return;
+        unassignedRockets.addRocket(name, newRocket);
+        return newRocket;
+    }
+
+    public Mission addRocketToMission(@NonNull String name, String type, @NonNull String missionName) {
+        Rocket.RocketBuilder builder = Rocket.builder();
+        if (type != null) {
+            builder.type(type);
         }
+        Rocket newRocket = builder.build();
 
         Mission mission = currentMissions.addRocketToMission(missionName, name, newRocket);
         recalculateMissionStatus(mission);
+        return mission;
     }
 
-    public void assignRocketToMission(@NonNull String rocketName, @NonNull String missionName) {
+    public Mission assignRocketToMission(@NonNull String rocketName, @NonNull String missionName) {
         Rocket rocket = unassignedRockets.getRocket(rocketName);
         if (rocket == null) {
             throw new IllegalArgumentException("Rocket named '%s' does not exist".formatted(rocketName));
@@ -54,20 +61,21 @@ public class RocketRepositoryService {
 
         Mission mission = currentMissions.addRocketToMission(missionName, rocketName, rocket);
         recalculateMissionStatus(mission);
+        return mission;
     }
 
-    public void changeRocketStatus(@NonNull String rocketName, String missionName, @NonNull RocketStates newStatus) {
-        if (missionName != null) {
-            Mission mission = currentMissions.setRocketStatus(missionName, rocketName, newStatus);
-            recalculateMissionStatus(mission);
-            return;
-        }
-
-        unassignedRockets.changeRocketStatus(rocketName, newStatus);
+    public Mission changeMissionRocketStatus(@NonNull String rocketName, @NonNull String missionName, @NonNull RocketStates newStatus) {
+        Mission mission = currentMissions.setRocketStatus(missionName, rocketName, newStatus);
+        recalculateMissionStatus(mission);
+        return mission;
     }
 
-    public void changeMissionStatus(@NonNull String missionName, @NonNull MissionStates newStatus) {
-        currentMissions.setMissionStatus(missionName, newStatus);
+    public Rocket changeUnassignedRocketStatus(@NonNull String rocketName, @NonNull RocketStates newStatus) {
+        return unassignedRockets.changeRocketStatus(rocketName, newStatus);
+    }
+
+    public Mission changeMissionStatus(@NonNull String missionName, @NonNull MissionStates newStatus) {
+        return currentMissions.setMissionStatus(missionName, newStatus);
     }
 
     public LinkedHashMap<String, Mission> getAllMissionsSorted() {
@@ -88,39 +96,31 @@ public class RocketRepositoryService {
     public String getAllMissionsAsPlainText() {
         StringBuilder sb = new StringBuilder();
 
-        currentMissions.getAllMissions().entrySet().stream()
-                .sorted(
-                        Comparator.<Map.Entry<String, Mission>>comparingInt(e -> e.getValue().getRockets().size())
-                                .thenComparing(Map.Entry::getKey)
-                                .reversed()
-                )
-                .forEach(missionEntry -> {
-                    String missionName = missionEntry.getKey();
-                    Mission mission = missionEntry.getValue();
+        getAllMissionsSorted().forEach((missionName, mission) -> {
 
-                    String typeSummary = mission.getRockets().values().stream()
-                            .collect(Collectors.groupingBy(Rocket::getType, Collectors.counting()))
-                            .entrySet().stream()
-                            .sorted(Map.Entry.comparingByKey())
-                            .map(e -> e.getKey() + ": " + e.getValue())
-                            .collect(Collectors.joining(", "));
+            String typeSummary = mission.getRockets().values().stream()
+                    .collect(Collectors.groupingBy(Rocket::getType, Collectors.counting()))
+                    .entrySet().stream()
+                    .sorted(Map.Entry.comparingByKey())
+                    .map(e -> e.getKey() + ": " + e.getValue())
+                    .collect(Collectors.joining(", "));
 
-                    sb.append(String.format("- %s - %s - %s%n",
-                            missionName,
-                            mission.getStatus(),
-                            typeSummary.isEmpty() ? "No rockets" : typeSummary));
+            sb.append(String.format("- %s - %s - %s%n",
+                    missionName,
+                    mission.getStatus(),
+                    typeSummary.isEmpty() ? "No rockets" : typeSummary));
 
-                    mission.getRockets().entrySet().stream()
-                            .sorted(Map.Entry.comparingByKey())
-                            .forEach(rocketEntry -> {
-                                String rName = rocketEntry.getKey();
-                                Rocket r = rocketEntry.getValue();
-                                sb.append(String.format("  - %s: %s - %s%n",
-                                        rName,
-                                        r.getType(),
-                                        r.getStatus()));
-                            });
-                });
+            mission.getRockets().entrySet().stream()
+                    .sorted(Map.Entry.comparingByKey())
+                    .forEach(rocketEntry -> {
+                        String rName = rocketEntry.getKey();
+                        Rocket r = rocketEntry.getValue();
+                        sb.append(String.format("  - %s: %s - %s%n",
+                                rName,
+                                r.getType(),
+                                r.getStatus()));
+                    });
+        });
 
         return sb.toString();
     }

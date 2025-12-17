@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public interface MissionRepository {
     ConcurrentHashMap<String, Mission> getAllMissions();
     Mission getMission(@NonNull String name) throws IllegalArgumentException;
-    void addMission(@NonNull String name, @NonNull Mission mission) throws IllegalArgumentException;
+    Mission addMission(@NonNull String name, @NonNull Mission mission) throws IllegalArgumentException;
     void deleteMission(@NonNull String name) throws IllegalArgumentException;
     Mission addRocketToMission(@NonNull String missionName, @NonNull String rocketName, @NonNull Rocket rocket);
     Mission setMissionStatus(@NonNull String missionName, @NonNull MissionStates newStatus);

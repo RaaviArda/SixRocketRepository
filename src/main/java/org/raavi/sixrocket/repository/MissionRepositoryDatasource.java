@@ -29,12 +29,13 @@ public class MissionRepositoryDatasource implements MissionRepository {
         return mission;
     }
 
-    public void addMission(@NonNull String name, @NonNull Mission mission) throws IllegalArgumentException {
-        if (missions.containsKey(name)) {
+    public Mission addMission(@NonNull String name, @NonNull Mission mission) throws IllegalArgumentException {
+        Mission existing = missions.putIfAbsent(name, mission);
+        if (existing != null) {
             throw new IllegalArgumentException("Mission with name '%s' already exists".formatted(name));
         }
 
-        missions.put(name, mission);
+        return mission;
     }
 
     public void deleteMission(@NonNull String name) throws IllegalArgumentException {

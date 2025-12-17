@@ -43,14 +43,26 @@ class RocketRepositoryServiceTest {
     }
 
     @Test
-    @DisplayName("addRocket (Unassigned) should add to unassigned repository")
+    @DisplayName("addUnassignedRocket should add to unassigned repository")
     void testAddUnassignedRocket() {
         String rocketName = "Falcon 1";
         String rocketType = "Falcon";
 
-        service.addRocket(rocketName, rocketType, null);
+        service.addUnassignedRocket(rocketName, rocketType);
 
         verify(rocketsRepository).addRocket(eq(rocketName), any(Rocket.class));
+        verifyNoInteractions(missionRepository);
+    }
+
+    @Test
+    @DisplayName("changeUnassignedRocketStatus should change in unassigned repository")
+    void testChangeUnassignedRocketStatus() {
+        String rocketName = "Falcon 1";
+        RocketStates newStatus = RocketStates.IN_REPAIR;
+
+        service.changeUnassignedRocketStatus(rocketName, newStatus);
+
+        verify(rocketsRepository).changeRocketStatus(eq(rocketName), eq(newStatus));
         verifyNoInteractions(missionRepository);
     }
 
@@ -83,7 +95,7 @@ class RocketRepositoryServiceTest {
         when(missionRepository.setRocketStatus(eq(missionName), eq(rocketName), any(RocketStates.class)))
                 .thenAnswer(invocation -> realMission);
 
-        service.changeRocketStatus(rocketName, missionName, RocketStates.IN_REPAIR);
+        service.changeMissionRocketStatus(rocketName, missionName, RocketStates.IN_REPAIR);
 
         assertEquals(MissionStates.PENDING, realMission.getStatus(),
                 "Mission with broken rocket should be PENDING");
@@ -106,7 +118,7 @@ class RocketRepositoryServiceTest {
         when(missionRepository.setRocketStatus(eq(missionName), eq(rocketName), any(RocketStates.class)))
                 .thenReturn(realMission);
 
-        service.changeRocketStatus(rocketName, missionName, RocketStates.IN_SPACE);
+        service.changeMissionRocketStatus(rocketName, missionName, RocketStates.IN_SPACE);
 
         assertEquals(MissionStates.IN_PROGRESS, realMission.getStatus(),
                 "Mission with in-flight rocket should be IN_PROGRESS");
@@ -128,7 +140,7 @@ class RocketRepositoryServiceTest {
         when(missionRepository.setRocketStatus(eq(missionName), eq(rocketNameInRepair), any(RocketStates.class)))
                 .thenReturn(mission);
 
-        service.changeRocketStatus(rocketNameInRepair, missionName, RocketStates.IN_REPAIR);
+        service.changeMissionRocketStatus(rocketNameInRepair, missionName, RocketStates.IN_REPAIR);
 
         assertEquals(MissionStates.IN_PROGRESS, mission.getStatus(),
                 "Mission should ignore repair status because a rocket is currently in space");

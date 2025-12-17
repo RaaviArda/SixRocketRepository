@@ -27,11 +27,13 @@ public class RocketsRepositoryDatasource implements RocketsRepository {
         return rocket;
     }
 
-    public void addRocket(@NonNull String name, @NonNull Rocket rocket) {
+    public Rocket addRocket(@NonNull String name, @NonNull Rocket rocket) {
         Rocket existing = rockets.putIfAbsent(name, rocket);
         if (existing != null) {
             throw new IllegalArgumentException("Rocket named '%s' already exists".formatted(name));
         }
+
+        return rocket;
     }
 
     public Rocket changeRocketStatus(@NonNull String name, @NonNull RocketStates newStatus) {
